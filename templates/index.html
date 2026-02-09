@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>구구단</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; color: #333; }
+        h1 { color: #0056b3; }
+        .table-container { display: flex; flex-wrap: wrap; gap: 20px; }
+        .gugudan-group { background-color: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .gugudan-group h2 { margin-top: 0; color: #007bff; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        li { padding: 5px 0; border-bottom: 1px dashed #eee; }
+        li:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+    <h1>구구단</h1>
+    <div class="table-container">
+        {% for row in table %}
+            <div class="gugudan-group">
+                <h2>{{ row[0].split(' ')[0] }}단</h2>
+                <ul>
+                    {% for item in row %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
